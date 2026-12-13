@@ -1,7 +1,7 @@
-const BOT_TOKEN = "ВСТАВЬ_ТОКЕН_БОТА";
+const BOT_TOKEN = "9059936021:AAGhc5CBpFVjLu9U2lPdnZr3ukcjXJmrKcQ";
 
 // Твой Telegram ID (администратора)
-const ADMIN_ID = "ВСТАВЬ_СВОЙ_TELEGRAM_ID";
+const ADMIN_ID = "8992845152";
 
 const WEBAPP_URL =
   "https://telegram.me/epic_gift_bot/app?startapp=ref_vDS1YQ";
