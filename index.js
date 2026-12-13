@@ -5,7 +5,16 @@ const ADMIN_ID = "8992845152";
 const WEBAPP_URL =
   "https://telegram.me/epic_gift_bot/app?startapp=ref_vDS1YQ";
 
-const WELCOME_TEXT = "Привет 👋";
+const WELCOME_TEXT = "🎉 Добро пожаловать в Epic Gift!
+
+🆓 Открывай Free24 кейс каждый день
+🚀 Играй в Ракетку и выигрывай редкие подарки
+⚔️ Сражайся в PvP Hub — победитель забирает всё
+🎁 Открывай кейсы и собирай гифты
+⬆️ Используй апгрейды и крафты
+🏆 Поднимайся в рейтинге и выигрывай призы
+
+👉 Начни играть прямо сейчас!";
 
 export default {
   async fetch(request) {
