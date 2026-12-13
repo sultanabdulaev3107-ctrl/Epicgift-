@@ -1,11 +1,10 @@
-
 const BOT_TOKEN = "9059936021:AAGhc5CBpFVjLu9U2lPdnZr3ukcjXJmrKcQ";
 const ADMIN_ID = "8992845152";
 
 const WEBAPP_URL =
   "https://telegram.me/epic_gift_bot/app?startapp=ref_vDS1YQ";
 
-const WELCOME_TEXT = "🎉 Добро пожаловать в Epic Gift!
+const WELCOME_TEXT = `🎉 Добро пожаловать в Epic Gift!
 
 🆓 Открывай Free24 кейс каждый день
 🚀 Играй в Ракетку и выигрывай редкие подарки
@@ -14,7 +13,7 @@ const WELCOME_TEXT = "🎉 Добро пожаловать в Epic Gift!
 ⬆️ Используй апгрейды и крафты
 🏆 Поднимайся в рейтинге и выигрывай призы
 
-👉 Начни играть прямо сейчас!";
+👉 Начни играть прямо сейчас!`;
 
 export default {
   async fetch(request) {
@@ -41,8 +40,8 @@ export default {
       const telegramAPI =
         `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
 
-      // 1. Приветствие пользователю
-      await fetch(telegramAPI, {
+      // 1. Приветствие
+      const welcomeResponse = await fetch(telegramAPI, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -51,8 +50,12 @@ export default {
         })
       });
 
-      // 2. Отправка ссылки пользователю
-      await fetch(telegramAPI, {
+      if (!welcomeResponse.ok) {
+        throw new Error("Ошибка отправки приветствия");
+      }
+
+      // 2. Ссылка на Epic Gift
+      const linkResponse = await fetch(telegramAPI, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -61,28 +64,34 @@ export default {
         })
       });
 
-      // 3. Формирование информации о пользователе
+      if (!linkResponse.ok) {
+        throw new Error("Ошибка отправки ссылки");
+      }
+
+      // 3. Информация о пользователе
       const firstName = user.first_name || "Не указано";
 
       const username = user.username
         ? "@" + user.username
         : "Нет username";
 
-      const userInfo = `
-🏷️ имя: ${firstName}
+      const userInfo = `🏷️ имя: ${firstName}
 🪪 user: ${username}
-🌐 tg id: ${user.id}
-`;
+🌐 tg id: ${user.id}`;
 
       // 4. Отправка информации администратору
-      await fetch(telegramAPI, {
+      const adminResponse = await fetch(telegramAPI, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: ADMIN_ID,
-          text: userInfo.trim()
+          text: userInfo
         })
       });
+
+      if (!adminResponse.ok) {
+        throw new Error("Ошибка отправки данных администратору");
+      }
 
       return new Response("OK");
 
