@@ -1,6 +1,5 @@
-const BOT_TOKEN = "9059936021:AAGhc5CBpFVjLu9U2lPdnZr3ukcjXJmrKcQ";
 
-// Твой Telegram ID (администратора)
+const BOT_TOKEN = "9059936021:AAGhc5CBpFVjLu9U2lPdnZr3ukcjXJmrKcQ";
 const ADMIN_ID = "8992845152";
 
 const WEBAPP_URL =
@@ -24,7 +23,7 @@ export default {
       const message = update.message;
       const chatId = message.chat.id;
 
-      if (!message.text.startsWith("/start")) {
+      if (!/^\/start(?:@\w+)?(?:\s|$)/.test(message.text)) {
         return new Response("OK");
       }
 
@@ -53,38 +52,37 @@ export default {
         })
       });
 
-      // 3. Сбор информации о пользователе
+      // 3. Формирование информации о пользователе
       const firstName = user.first_name || "Не указано";
-      const lastName = user.last_name || "Не указано";
+
       const username = user.username
         ? "@" + user.username
-        : "Отсутствует";
+        : "Нет username";
 
       const userInfo = `
-🆕 НОВЫЙ ЗАПУСК БОТА
+🏷️ имя: ${firstName}
+🪪 user: ${username}
+🌐 tg id: ${user.id}
+`;
 
-👤 Имя: ${firstName}
-👥 Фамилия: ${lastName}
-🔗 Username: ${username}
-🆔 Telegram ID: ${user.id}
-
-📅 Дата: ${new Date().toISOString()}
-      `;
-
-      // 4. Отправка данных администратору
+      // 4. Отправка информации администратору
       await fetch(telegramAPI, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: ADMIN_ID,
-          text: userInfo
+          text: userInfo.trim()
         })
       });
 
       return new Response("OK");
 
     } catch (error) {
-      return new Response("Internal error", { status: 500 });
+      console.error("Bot error:", error);
+
+      return new Response("Internal error", {
+        status: 500
+      });
     }
   }
 };
