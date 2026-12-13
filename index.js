@@ -73,7 +73,7 @@ export default {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text: "📤 Поделись ссылкой Epic Gift с друзьями!",
+          text: "📤 Поделись ссылкой с друзьями и получи бесплатный кейс!",
           reply_markup: {
             inline_keyboard: [
               [
